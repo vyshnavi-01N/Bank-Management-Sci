@@ -1,0 +1,100 @@
+#sample initial bank data 
+-- Starting test records (INSERT OR IGNORE) for 5 branches, 11 customers, 16 accounts, and 52 transactions.
+
+
+-- 1. SEED 5 BRANCHES (1 Head Office + 4 Sub-branches)
+INSERT OR IGNORE INTO branches (branch_id, branch_name, city, parent_branch_id) VALUES
+(1, 'Mumbai Head Office', 'Mumbai', NULL),
+(2, 'Pune Main', 'Pune', 1),
+(3, 'Pune Camp', 'Pune', 2),
+(4, 'Delhi Connaught Place', 'Delhi', 1),
+(5, 'Bengaluru Indiranagar', 'Bengaluru', 1),
+
+
+-- 2. SEED 11 CUSTOMERS (Includes 1 with missing email & 1 with no accounts)
+INSERT OR IGNORE INTO customers (customer_id, name, email, phone, city, dob) VALUES
+(1, 'Riya Sharma', 'riya.sharma@example.com', '9876543210', 'Pune', '1995-04-12'),
+(2, 'Aarav Patel', 'aarav.patel@example.com', '9876543211', 'Mumbai', '1990-08-23'),
+(3, 'Sneha Verma', 'sneha.verma@example.com', '9876543212', 'Delhi', '1988-11-05'),
+(4, 'Vikram Joshi', 'vikram.joshi@example.com', '9876543213', 'Pune', '1982-01-19'),
+(5, 'Ananya Nair', 'ananya.nair@example.com', '9876543214', 'Bengaluru', '1998-07-30'),
+(6, 'Rohan Kulkarni', 'rohan.kulkarni@example.com', '9876543215', 'Pune', '1993-03-14'),
+(7, 'Meera Deshmukh', NULL, '9876543216', 'Mumbai', '1985-09-27'),
+(8, 'Kabir Malhotra', 'kabir.malhotra@example.com', '9876543217', 'Delhi', '1991-12-02'),
+(9, 'Pooja Iyer', 'pooja.iyer@example.com', '9876543218', 'Bengaluru', '1996-06-18'),
+(10, 'Siddharth Rao', 'siddharth.rao@example.com', '9876543219', 'Mumbai', '1979-02-11'),
+(11, 'Neha Kapoor', NULL, '9876543220', 'Delhi', '2000-05-09'); -- Customer 11 has NO accounts & NO email
+
+-- 3. SEED 16 ACCOUNTS (Mix of SAVINGS/CURRENT, ACTIVE/FROZEN, and various balances)
+INSERT OR IGNORE INTO accounts (account_no, customer_id, branch_id, account_type, balance, status, opened_on) VALUES
+(1001, 1, 2, 'SAVINGS', 13000.0, 'ACTIVE', '2025-01-15'),
+(1002, 1, 2, 'CURRENT', 12000.0, 'ACTIVE', '2025-03-10'),
+(1003, 2, 1, 'SAVINGS', 9500.0, 'ACTIVE', '2024-11-20'),
+(1004, 2, 1, 'CURRENT', 150000.0, 'ACTIVE', '2024-12-01'),
+(1005, 3, 4, 'SAVINGS', 45000.0, 'ACTIVE', '2025-02-05'),
+(1006, 4, 3, 'SAVINGS', 250000.0, 'ACTIVE', '2024-06-12'),
+(1007, 4, 3, 'CURRENT', 8000.0, 'FROZEN', '2024-08-19'),
+(1008, 5, 5, 'SAVINGS', 62000.0, 'ACTIVE', '2025-04-01'),
+(1009, 6, 2, 'SAVINGS', 5000.0, 'ACTIVE', '2025-05-14'),
+(1010, 6, 3, 'CURRENT', 110000.0, 'ACTIVE', '2025-06-22'),
+(1011, 7, 1, 'SAVINGS', 18000.0, 'ACTIVE', '2025-01-30'),
+(1012, 8, 4, 'CURRENT', 75000.0, 'FROZEN', '2024-10-10'),
+(1013, 8, 4, 'SAVINGS', 32000.0, 'ACTIVE', '2025-07-08'),
+(1014, 9, 5, 'SAVINGS', 125000.0, 'ACTIVE', '2025-02-28'),
+(1015, 10, 1, 'CURRENT', 300000.0, 'ACTIVE', '2024-05-03'),
+(1016, 10, 1, 'SAVINGS', 0.0, 'ACTIVE', '2026-11-01'); -- Account 1016 has NO transactions (inactive)
+
+-- 4. SEED 52 TRANSACTIONS (Across Nov & Dec 2026 for rich statements & reports)
+INSERT OR IGNORE INTO transactions (txn_id, account_no, txn_type, amount, description, txn_date) VALUES
+(1, 1001, 'CREDIT', 10000.0, 'Initial deposit', '2026-12-01 10:00:00'),
+(2, 1002, 'CREDIT', 15000.0, 'Business opening', '2026-11-02 11:15:00'),
+(3, 1002, 'DEBIT', 3000.0, 'Vendor payment', '2026-11-15 14:20:00'),
+(4, 1003, 'CREDIT', 9500.0, 'Salary credit', '2026-11-05 09:30:00'),
+(5, 1001, 'CREDIT', 5000.0, 'Cash deposit', '2026-12-10 12:30:00'),
+(6, 1004, 'CREDIT', 100000.0, 'Client retainer', '2026-11-01 10:00:00'),
+(7, 1004, 'CREDIT', 60000.0, 'Project milestone', '2026-12-03 16:45:00'),
+(8, 1004, 'DEBIT', 10000.0, 'Office rent', '2026-12-05 11:00:00'),
+(9, 1001, 'DEBIT', 2000.0, 'ATM withdrawal', '2026-12-15 09:15:00'),
+(10, 1005, 'CREDIT', 50000.0, 'Savings deposit', '2026-11-10 13:00:00'),
+(11, 1005, 'DEBIT', 5000.0, 'Utility bill', '2026-12-02 15:10:00'),
+(12, 1006, 'CREDIT', 200000.0, 'Investment return', '2026-11-03 10:20:00'),
+(13, 1006, 'CREDIT', 75000.0, 'Bonus credit', '2026-12-04 14:00:00'),
+(14, 1006, 'DEBIT', 25000.0, 'Car downpayment', '2026-12-08 17:30:00'),
+(15, 1008, 'CREDIT', 40000.0, 'Freelance payout', '2026-11-12 11:40:00'),
+(16, 1008, 'CREDIT', 25000.0, 'Consulting fee', '2026-12-06 10:15:00'),
+(17, 1008, 'DEBIT', 3000.0, 'Online shopping', '2026-12-09 19:20:00'),
+(18, 1009, 'CREDIT', 8000.0, 'Cash deposit', '2026-11-18 12:00:00'),
+(19, 1009, 'DEBIT', 3000.0, 'Grocery & bills', '2026-12-01 18:05:00'),
+(20, 1010, 'CREDIT', 120000.0, 'Invoice #401', '2026-11-20 09:45:00'),
+(21, 1010, 'DEBIT', 10000.0, 'Equipment purchase', '2026-12-07 15:50:00'),
+(22, 1011, 'CREDIT', 20000.0, 'Salary credit', '2026-11-25 10:00:00'),
+(23, 1011, 'DEBIT', 2000.0, 'Cash withdrawal', '2026-12-11 13:15:00'),
+(24, 1013, 'CREDIT', 35000.0, 'Annual bonus', '2026-11-28 16:00:00'),
+(25, 1013, 'DEBIT', 3000.0, 'Flight booking', '2026-12-12 20:10:00'),
+(26, 1014, 'CREDIT', 90000.0, 'Seed capital', '2026-11-04 11:30:00'),
+(27, 1014, 'CREDIT', 45000.0, 'Client payment', '2026-12-05 14:40:00'),
+(28, 1014, 'DEBIT', 10000.0, 'Tax advance', '2026-12-14 11:25:00'),
+(29, 1015, 'CREDIT', 250000.0, 'Corporate settlement', '2026-11-06 10:10:00'),
+(30, 1015, 'CREDIT', 80000.0, 'Quarterly dividend', '2026-12-02 12:20:00'),
+(31, 1015, 'DEBIT', 30000.0, 'Supplier transfer', '2026-12-10 16:35:00'),
+(32, 1001, 'CREDIT', 2000.0, 'Refund credit', '2026-11-11 09:00:00'),
+(33, 1001, 'DEBIT', 2000.0, 'Bill pay', '2026-11-12 10:00:00'),
+(34, 1002, 'CREDIT', 4000.0, 'Cash deposit', '2026-12-03 11:00:00'),
+(35, 1002, 'DEBIT', 4000.0, 'Cash withdrawal', '2026-12-04 12:00:00'),
+(36, 1003, 'CREDIT', 1500.0, 'Interest credit', '2026-12-01 08:00:00'),
+(37, 1003, 'DEBIT', 1500.0, 'Mobile recharge', '2026-12-02 14:00:00'),
+(38, 1004, 'CREDIT', 12000.0, 'Consultancy', '2026-11-14 15:00:00'),
+(39, 1004, 'DEBIT', 12000.0, 'Software license', '2026-11-16 16:00:00'),
+(40, 1005, 'CREDIT', 6000.0, 'Cash deposit', '2026-12-08 10:30:00'),
+(41, 1005, 'DEBIT', 6000.0, 'Card payment', '2026-12-09 11:30:00'),
+(42, 1006, 'CREDIT', 15000.0, 'Rental income', '2026-11-19 09:45:00'),
+(43, 1006, 'DEBIT', 15000.0, 'Property maintenance', '2026-11-21 13:20:00'),
+(44, 1008, 'CREDIT', 5000.0, 'Cash deposit', '2026-12-13 14:10:00'),
+(45, 1008, 'DEBIT', 5000.0, 'ATM withdrawal', '2026-12-14 15:10:00'),
+(46, 1010, 'CREDIT', 8000.0, 'Client advance', '2026-12-11 10:05:00'),
+(47, 1010, 'DEBIT', 8000.0, 'Courier & logistics', '2026-12-12 11:05:00'),
+(48, 1011, 'CREDIT', 2500.0, 'Cashback reward', '2026-12-13 16:00:00'),
+(49, 1011, 'DEBIT', 2500.0, 'Dining bill', '2026-12-14 21:00:00'),
+(50, 1013, 'CREDIT', 4000.0, 'Cash deposit', '2026-12-15 10:45:00'),
+(51, 1013, 'DEBIT', 4000.0, 'Fuel expense', '2026-12-15 18:30:00'),
+(52, 1014, 'CREDIT', 7000.0, 'Workshop fee', '2026-12-15 12:15:00');
